@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seedance 3.0 Multi-Shot Storyboard Prompt Specification (2026.12)</title>
+  <meta name="description" content="Open multi-shot AI video storyboard schema, 12 copy-ready prompts, and native audio continuity checklist for Seedance 3.0 workflows." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://mryangsd-netizen.github.io/seedance-3-workflow-guide/" />
+  <style>
+    :root { --bg:#0b0f17; --card:#131a26; --bd:#233044; --fg:#e8eef7; --mut:#9cb0c9; --acc:#5eead4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:36px 20px 64px; }
+    header { border-bottom:1px solid var(--bd); padding-bottom:24px; margin-bottom:28px; }
+    h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+    p.lead { color:var(--mut); max-width:74ch; margin:0 0 16px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.92rem; border:1px solid var(--bd); color:var(--fg); background:var(--card); }
+    .btn.primary { background:var(--acc); color:#042f2e; border-color:var(--acc); }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    .filters button { background:var(--card); color:var(--fg); border:1px solid var(--bd); border-radius:999px; padding:6px 13px; cursor:pointer; font-size:0.85rem; }
+    .filters button.active { border-color:var(--acc); color:var(--acc); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:16px; }
+    .meta { display:flex; flex-wrap:wrap; gap:6px; font-size:0.75rem; color:var(--acc); margin-bottom:8px; }
+    .meta span { background:rgba(94,234,212,.09); padding:2px 7px; border-radius:999px; }
+    .prompt { font-size:0.93rem; margin:0 0 12px; }
+    .specs { display:grid; gap:6px; margin:0; font-size:0.82rem; }
+    .specs dt { color:var(--mut); display:inline; font-weight:600; }
+    .specs dt::after { content:": "; }
+    .specs dd { display:inline; margin:0; }
+    table { width:100%; border-collapse:collapse; margin:18px 0; font-size:0.88rem; }
+    th,td { border:1px solid var(--bd); padding:8px 10px; text-align:left; }
+    th { background:var(--card); }
+    footer { margin-top:44px; padding-top:20px; border-top:1px solid var(--bd); color:var(--mut); font-size:0.86rem; }
+    a { color:var(--acc); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Seedance 3.0 Multi-Shot Storyboard Prompt Specification</h1>
+      <p class="lead">Seedance 3.0 is a standalone web workspace for AI video generation, designed for cinematic multi-shot production. It supports text-to-video, image-to-video, and multimodal reference guidance to control style, motion, and composition, with native synchronized audio output. No local GPU needed—all processing happens in-browser. Start with free starter credits to explore features, then choose from credit packs or subscription plans on the pricing page. Ideal for filmmakers, content creators, and studios seeking efficient, high-quality video creation without hardware constraints. Built as a CC-BY-4.0 reference companion for the independent <a href="https://seedance30.com/">Seedance 3.0 AI video platform</a>.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://seedance30.com/">Open Seedance 3.0</a>
+        <a class="btn" href="https://seedance30.com/pricing">Seedance 3.0 pricing</a>
+        <a class="btn" href="https://seedance30.com/blog/seedance-3-0-vs-kling-4-vs-wan-5-2026">Seedance 3.0 vs Kling 4 vs Wan 5</a>
+        <a class="btn" href="https://seedance30.com/blog/seedance-3-0-alternatives-2026">Seedance 3.0 alternatives</a>
+        <a class="btn" href="data/seedance30-multishot-storyboard-prompts.json" download>Download JSON</a>
+        <a class="btn" href="data/seedance30-multishot-storyboard-prompts.csv" download>Download CSV</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Core 10-Field Storyboard Schema</h2>
+      <p>Use one consistent JSON record per shot inside <a href="https://seedance30.com/">Seedance30.com</a> so character identity, focal length, lighting direction, and native audio room tone stay anchored across cuts.</p>
+      <table>
+        <thead><tr><th>Field</th><th>Role</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>shot_id</code></td><td>Ordered shot identifier</td><td><code>S01</code></td></tr>
+          <tr><td><code>sequence_group</code></td><td>Shared narrative sequence key</td><td><code>Product_Teaser</code></td></tr>
+          <tr><td><code>mode</code></td><td>Generation entry workflow</td><td><code>text-to-video</code>, <code>image-to-video</code>, <code>multimodal-reference</code></td></tr>
+          <tr><td><code>aspect_ratio</code></td><td>Target frame geometry</td><td><code>16:9</code>, <code>9:16</code>, <code>1:1</code></td></tr>
+          <tr><td><code>camera_movement</code></td><td>Single restrained motion verb + lens</td><td><code>Slow push-in, 50mm lens</code></td></tr>
+          <tr><td><code>lighting_anchor</code></td><td>Constant key light &amp; color temp</td><td><code>Soft overcast daylight, 5600K</code></td></tr>
+          <tr><td><code>subject_anchor</code></td><td>Reusable character/object descriptor</td><td><code>Matte black ceramic pour-over dripper</code></td></tr>
+          <tr><td><code>audio_cue</code></td><td>Synchronized native audio layer</td><td><code>Gentle water pour over ceramic, subtle cafe tone</code></td></tr>
+          <tr><td><code>negative_constraints</code></td><td>Explicit drift exclusions</td><td><code>No text overlay, no flicker, no letterboxing</code></td></tr>
+          <tr><td><code>prompt_text</code></td><td>Full executable prompt prose</td><td><code>Complete scene direction sentence</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>12-Shot Reference Prompt Library</h2>
+      <div class="filters" id="filters">
+        <button class="active" data-filter="ALL">All (12)</button>
+        <button data-filter="Product_Teaser">Product Teaser</button>
+        <button data-filter="Urban_Documentary">Urban Documentary</button>
+        <button data-filter="Culinary_Macro">Culinary Macro</button>
+        <button data-filter="Architecture_Tour">Architecture Tour</button>
+      </div>
+      <div class="grid" id="grid"><article class="card" data-group="Product_Teaser" data-mode="text-to-video">
+      <div class="meta"><span>S01</span><span>Product Teaser</span><span>text-to-video</span><span>16:9</span></div>
+      <p class="prompt">A sleek smartphone rests on a polished black surface under soft studio lighting. The camera slowly pushes in, revealing subtle reflections and a metallic edge.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>slow push-in</dd></div>
+        <div><dt>Lighting</dt><dd>soft studio key light</dd></div>
+        <div><dt>Subject</dt><dd>sleek smartphone on reflective surface</dd></div>
+        <div><dt>Audio Cue</dt><dd>gentle electronic chime</dd></div>
+      </dl>
+    </article><article class="card" data-group="Product_Teaser" data-mode="image-to-video">
+      <div class="meta"><span>S02</span><span>Product Teaser</span><span>image-to-video</span><span>16:9</span></div>
+      <p class="prompt">A hand holds a sleek device in dappled sunlight. The camera smoothly pans left, capturing the interplay of light and shadow on the screen.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>smooth pan left</dd></div>
+        <div><dt>Lighting</dt><dd>dappled sunlight</dd></div>
+        <div><dt>Subject</dt><dd>hand holding device outdoors</dd></div>
+        <div><dt>Audio Cue</dt><dd>wind rustling leaves</dd></div>
+      </dl>
+    </article><article class="card" data-group="Product_Teaser" data-mode="multimodal-reference">
+      <div class="meta"><span>S03</span><span>Product Teaser</span><span>multimodal-reference</span><span>9:16</span></div>
+      <p class="prompt">A device rests on a wooden table bathed in warm golden hour light. The camera gently tilts up, revealing a minimalist setup with natural textures.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>gentle tilt up</dd></div>
+        <div><dt>Lighting</dt><dd>warm golden hour</dd></div>
+        <div><dt>Subject</dt><dd>device on wooden table</dd></div>
+        <div><dt>Audio Cue</dt><dd>soft acoustic guitar</dd></div>
+      </dl>
+    </article><article class="card" data-group="Urban_Documentary" data-mode="text-to-video">
+      <div class="meta"><span>S04</span><span>Urban Documentary</span><span>text-to-video</span><span>16:9</span></div>
+      <p class="prompt">Pedestrians cross a wet city street under overcast skies. The camera tracks forward, capturing reflections on the asphalt and soft movement.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>tracking forward</dd></div>
+        <div><dt>Lighting</dt><dd>overcast ambient</dd></div>
+        <div><dt>Subject</dt><dd>pedestrians crossing street</dd></div>
+        <div><dt>Audio Cue</dt><dd>city traffic hum</dd></div>
+      </dl>
+    </article><article class="card" data-group="Urban_Documentary" data-mode="image-to-video">
+      <div class="meta"><span>S05</span><span>Urban Documentary</span><span>image-to-video</span><span>16:9</span></div>
+      <p class="prompt">A street vendor cart glows under neon lights at dusk. The camera remains static with a subtle zoom, emphasizing warm steam rising into cool air.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>static with subtle zoom</dd></div>
+        <div><dt>Lighting</dt><dd>neon glow at dusk</dd></div>
+        <div><dt>Subject</dt><dd>street vendor cart</dd></div>
+        <div><dt>Audio Cue</dt><dd>distant chatter</dd></div>
+      </dl>
+    </article><article class="card" data-group="Urban_Documentary" data-mode="multimodal-reference">
+      <div class="meta"><span>S06</span><span>Urban Documentary</span><span>multimodal-reference</span><span>9:16</span></div>
+      <p class="prompt">A crowd of umbrellas moves under a rainy streetlamp. The camera slowly pulls back, revealing the rhythm of people navigating puddles.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>slow pull-back</dd></div>
+        <div><dt>Lighting</dt><dd>rainy streetlamp</dd></div>
+        <div><dt>Subject</dt><dd>umbrellas in crowd</dd></div>
+        <div><dt>Audio Cue</dt><dd>rain pattering</dd></div>
+      </dl>
+    </article><article class="card" data-group="Culinary_Macro" data-mode="text-to-video">
+      <div class="meta"><span>S07</span><span>Culinary Macro</span><span>text-to-video</span><span>1:1</span></div>
+      <p class="prompt">A macro shot of a knife slicing into a ripe tomato. Top-down soft lighting reveals glistening juice and seeds, with a clean slow motion.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>macro push-in</dd></div>
+        <div><dt>Lighting</dt><dd>top-down softbox</dd></div>
+        <div><dt>Subject</dt><dd>slicing ripe tomato</dd></div>
+        <div><dt>Audio Cue</dt><dd>knife cutting sound</dd></div>
+      </dl>
+    </article><article class="card" data-group="Culinary_Macro" data-mode="image-to-video">
+      <div class="meta"><span>S08</span><span>Culinary Macro</span><span>image-to-video</span><span>16:9</span></div>
+      <p class="prompt">A bubbling sauce in a pan is backlit, creating soft steam. The camera dollies left slightly, capturing golden bubbles and rich textures.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>slight dolly left</dd></div>
+        <div><dt>Lighting</dt><dd>backlit steam</dd></div>
+        <div><dt>Subject</dt><dd>bubbling sauce in pan</dd></div>
+        <div><dt>Audio Cue</dt><dd>sizzling sound</dd></div>
+      </dl>
+    </article><article class="card" data-group="Culinary_Macro" data-mode="multimodal-reference">
+      <div class="meta"><span>S09</span><span>Culinary Macro</span><span>multimodal-reference</span><span>9:16</span></div>
+      <p class="prompt">Honey drizzles slowly onto a golden pastry under warm side light. The camera racks focus from the stream to the glossy surface.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>slow rack focus</dd></div>
+        <div><dt>Lighting</dt><dd>warm side light</dd></div>
+        <div><dt>Subject</dt><dd>drizzling honey on pastry</dd></div>
+        <div><dt>Audio Cue</dt><dd>honey dripping</dd></div>
+      </dl>
+    </article><article class="card" data-group="Architecture_Tour" data-mode="text-to-video">
+      <div class="meta"><span>S10</span><span>Architecture Tour</span><span>text-to-video</span><span>16:9</span></div>
+      <p class="prompt">A modern glass building rises under a clear blue sky. The camera cranes upward, revealing sleek lines and reflective panels.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>crane up</dd></div>
+        <div><dt>Lighting</dt><dd>clear blue sky</dd></div>
+        <div><dt>Subject</dt><dd>modern glass building</dd></div>
+        <div><dt>Audio Cue</dt><dd>ambient wind</dd></div>
+      </dl>
+    </article><article class="card" data-group="Architecture_Tour" data-mode="image-to-video">
+      <div class="meta"><span>S11</span><span>Architecture Tour</span><span>image-to-video</span><span>16:9</span></div>
+      <p class="prompt">An arched corridor bathes in golden sunset light. The camera tracks sideways, capturing repeating arches and warm stone textures.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>tracking sideways</dd></div>
+        <div><dt>Lighting</dt><dd>golden sunset</dd></div>
+        <div><dt>Subject</dt><dd>arched corridor</dd></div>
+        <div><dt>Audio Cue</dt><dd>echoing footsteps</dd></div>
+      </dl>
+    </article><article class="card" data-group="Architecture_Tour" data-mode="multimodal-reference">
+      <div class="meta"><span>S12</span><span>Architecture Tour</span><span>multimodal-reference</span><span>9:16</span></div>
+      <p class="prompt">A spire rises against a night sky lit by city glow. The camera tilts from low angle, emphasizing its height against moonlight.</p>
+      <dl class="specs">
+        <div><dt>Camera</dt><dd>low angle tilt</dd></div>
+        <div><dt>Lighting</dt><dd>moonlight and city glow</dd></div>
+        <div><dt>Subject</dt><dd>spire against night sky</dd></div>
+        <div><dt>Audio Cue</dt><dd>distant city hum</dd></div>
+      </dl>
+    </article></div>
+    </section>
+
+    <footer>
+      <p>Licensed under CC-BY-4.0 · Source repository: <a href="https://github.com/mryangsd-netizen/seedance-3-workflow-guide">github.com/mryangsd-netizen/seedance-3-workflow-guide</a> · Independent workflow companion for <a href="https://seedance30.com/">Seedance 3.0</a> / <a href="https://seedance30.com/">Seedance 3</a> (<a href="https://seedance30.com/">seedance30.com</a>). Not affiliated with ByteDance.</p>
+    </footer>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('#filters button');
+    const cards = document.querySelectorAll('#grid .card');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => c.style.display = (f === 'ALL' || c.dataset.group === f) ? '' : 'none');
+    }));
+  </script>
+</body>
+</html>

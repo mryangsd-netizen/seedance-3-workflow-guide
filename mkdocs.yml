@@ -1,0 +1,9 @@
+site_name: Seedance 3.0 Workflow Guide
+site_description: Open multi-shot storyboard prompt specification and reference checklist for Seedance 3.0 AI video workflows.
+site_url: https://seedance-3-workflow-guide.readthedocs.io/en/latest/
+theme:
+  name: readthedocs
+nav:
+  - Specification: index.md
+  - 12-Shot Prompt Library: prompt-library.md
+  - Storyboarding Checklist: checklist.md
